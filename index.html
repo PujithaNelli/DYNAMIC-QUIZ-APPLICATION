@@ -103,7 +103,7 @@ function loadQuestion(){
     });
 }
 
-function nextQuestion(){
+function nextQuestion() {
     if(selectedAnswer === null){
         alert("Please select an option!");
         return;
@@ -123,7 +123,9 @@ function nextQuestion(){
     }
 }
 
-loadQuestion();
+window.onload = function() {
+    loadQuestion();
+};
 </script>
 
 </body>
