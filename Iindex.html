@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Quiz App</title>
+
+<style>
+    body{
+        margin:0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg,#4facfe,#00f2fe);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .quiz-container{
+        background:white;
+        width:400px;
+        padding:20px;
+        border-radius:15px;
+        box-shadow:0px 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2{
+        text-align:center;
+    }
+
+    .question{
+        font-size:18px;
+        margin-bottom:15px;
+    }
+
+    .option{
+        display:block;
+        padding:10px;
+        margin:8px 0;
+        background:#f2f2f2;
+        border-radius:8px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    .option:hover{
+        background:#dff6ff;
+    }
+
+    .btn{
+        width:100%;
+        padding:10px;
+        margin-top:10px;
+        border:none;
+        background:#4facfe;
+        color:white;
+        font-size:16px;
+        border-radius:8px;
+        cursor:pointer;
+    }
+
+    .btn:hover{
+        background:#007acc;
+    }
+
+    .hide{
+        display:none;
+    }
+
+    .result{
+        text-align:center;
+        font-size:20px;
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <h2>Dynamic Quiz App</h2>
+
+    <div id="quiz-box">
+
+        <div id="question" class="question"></div>
+
+        <div id="options"></div>
+
+        <button class="btn" onclick="nextQuestion()">Next</button>
+
+    </div>
+
+    <div id="result-box" class="result hide"></div>
+
+</div>
+
+<script>
+
+const questions = [
+    {
+        q: "HTML full form enti?",
+        options: ["Hyper Text Markup Language","Home Tool Markup Language","High Text Machine Language","None"],
+        answer: 0
+    },
+    {
+        q: "CSS use enduku?",
+        options: ["Design","Database","Server","Game"],
+        answer: 0
+    },
+    {
+        q: "JavaScript use?",
+        options: ["Styling","Logic","Database","Networking"],
+        answer: 1
+    },
+    {
+        q: "Which tag is used for link?",
+        options: ["<a>","<p>","<div>","<img>"],
+        answer: 0
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+    let q = questions[current];
+    document.getElementById("question").innerText = q.q;
+
+    let optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((opt, index) => {
+        let btn = document.createElement("div");
+        btn.classList.add("option");
+        btn.innerText = opt;
+
+        btn.onclick = () => {
+            if(index === q.answer){
+                score++;
+            }
+            nextQuestion();
+        };
+
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function nextQuestion(){
+    current++;
+
+    if(current < questions.length){
+        loadQuestion();
+    }else{
+        showResult();
+    }
+}
+
+function showResult(){
+    document.getElementById("quiz-box").classList.add("hide");
+    document.getElementById("result-box").classList.remove("hide");
+    document.getElementById("result-box").innerHTML =
+        `🎉 Quiz Completed! <br> Your Score: ${score} / ${questions.length}`;
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
